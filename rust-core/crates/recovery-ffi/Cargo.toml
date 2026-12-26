@@ -1,0 +1,21 @@
+[package]
+name = "recovery-ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "recovery_ffi"
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi-bindgen.rs"
+
+[dependencies]
+recovery-engine = { path = "../recovery-engine" }
+thiserror.workspace = true
+uniffi = { workspace = true, features = ["cli"] }
+jni.workspace = true
+serde.workspace = true
+serde_json.workspace = true

@@ -1,0 +1,84 @@
+================================================================
+  SD CARD RECOVERY OTG (ANDROID - NO ROOT REQUIRED)
+  INSTALLATION & QUICK START GUIDE (ENGLISH EDITION)
+================================================================
+
+1. REQUIREMENTS
+- Android 8.0 (API 26) or newer with USB OTG support.
+- SD / microSD card reader connected via USB-C OTG.
+- No root access required.
+
+2. HOW TO INSTALL THE APK
+Step 1: Download "SD-Card-Recovery-OTG-v0.2.0-EN.apk" to your phone.
+Step 2: Open the downloaded APK from your Files / Downloads app.
+Step 3: If prompted to "Install unknown apps", enable "Allow from this source",
+        go back, and tap "Install".
+Step 4: On first launch, tap "Allow" for Notifications (used to alert you
+        to verify your card after direct write-back recovery).
+
+* Note: Because this is an internally signed debug/test build, Google Play
+  Protect may show "Unrecognized app". Tap "More details" -> "Install anyway".
+
+3. HOW TO RECOVER PHOTOS, RAW & VIDEOS
+--- STEP 1: CONNECT USB OTG (Tab "1. OTG") ---
+- Plug the USB-C card reader (with your SD card inserted) into your phone.
+- Tap "Refresh USB" if it is not detected automatically.
+- Tap "Grant USB OTG" -> confirm "OK" on the Android permission prompt.
+- The app claims the USB interface in STRICT 100% READ-ONLY mode so Android
+  will NOT mount the card or write "Android/data" / ".Trash" folders onto it.
+- (Optional) Tap "Test 1000 Sectors" to check read speed (MB/s), filesystem
+  type (exFAT / FAT32), and Entropy Pre-Check (detects hardware SD ERASE).
+
+--- STEP 2: SCAN FOR FILES (Tab "2. Scan") ---
+- Tap the blue "START SD CARD OTG SCAN" button.
+- Watch live scan progress (% scanned, MB processed, MB/s speed).
+- Embedded photo thumbnails appear in real time in the grid below.
+- Tap any thumbnail to inspect a larger preview and camera metadata.
+- Tap "+ SELECT" on any file (or "Select All") to mark items for recovery.
+
+* Supported Formats:
+  - Photos: JPG/JPEG, HIF/HEIC, ARW (Sony), RAF (Fujifilm), CR3/CR2 (Canon),
+            NEF/NRW (Nikon), DNG/RWL (Leica/Universal), RW2 (Panasonic Lumix),
+            ORF (Olympus / OM System).
+  - Videos: MOV (incl. Canon qt/caqv), MP4/M4V/F4V/CRM, 3GP/3G2, AVI,
+            MKV/WEBM, MXF, MTS/M2TS/TS/MPG/MPEG.
+
+* "Stop immediately on unknown format (Fail-Safe)" switch:
+  - ON:  Stops immediately when an unsupported file format is found and lets
+         you generate a diagnostic report (.ZIP + 64KB header sample) so
+         support for that format can be added.
+  - OFF: Saves the 64KB header sample for later, skips the unknown item, and
+         continues scanning the rest of your SD card.
+
+--- STEP 3: CHOOSE RECOVERY DESTINATION ---
+After selecting files, two buttons appear in the bottom bar:
+
+A. "Save to Phone" (Recommended — 100% Read-Only on the SD card):
+   - JPG/HIF/HEIC/DNG photos -> Gallery (Pictures/Recovered_SD)
+   - MOV/MP4/AVI/... videos  -> Gallery (Movies/Recovered_SD)
+   - Proprietary RAW files   -> File Manager (Download/Recovered_SD)
+   - Review and open recovered files from Tab "3. Saved".
+
+B. "Restore to SD Card" (Direct write-back to the OTG card):
+   Choose between two options:
+   - Option 1: "Direct Write to Card"
+     Rebuilds a RECOVERED (exFAT) or REC_SD (FAT32) folder directly on the card.
+     Fast, but has no phone backup if the cable disconnects mid-write.
+   - Option 2: "Perfect Backup First -> Write to Card" (Recommended)
+     + Checks available phone storage first (requires file size + 100MB buffer).
+     + Creates a bit-exact, SHA-256 verified backup on your phone first.
+     + Choose 2A (Write back in-place) or 2B (Quick-Clean card directory &
+       rewrite all backed-up files cleanly onto the card).
+     + If writing FAILS: Your verified backup stays LOCKED on the phone so
+       you can export to Gallery or retry rewriting to the card from Tab "3. Saved".
+     + If writing SUCCEEDS: The app reminds you to verify the card within
+       30 minutes while keeping the safety backup on your phone before cleanup.
+
+4. IMPORTANT SAFETY NOTES
+- Do NOT take new photos or record videos on a formatted card before recovery.
+- Do NOT unplug the USB OTG cable while writing back to the card.
+- Formatting directly inside an Android phone (e.g., Samsung) or some newer
+  cameras (e.g., Sony) often triggers hardware SD ERASE/DISCARD, turning all
+  sectors to 0x00 / 0xFF. In that case, no software can recover the data over USB.
+
+Enjoy testing!

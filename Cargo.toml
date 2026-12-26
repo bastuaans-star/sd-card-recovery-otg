@@ -1,0 +1,19 @@
+[workspace]
+resolver = "2"
+members = [
+    "rust-core/crates/recovery-engine",
+    "rust-core/crates/recovery-ffi",
+    "rust-core/crates/recovery-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+thiserror = "2.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+uniffi = { version = "0.28" }
+jni = "0.21"

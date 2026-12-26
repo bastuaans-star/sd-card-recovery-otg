@@ -1,0 +1,92 @@
+================================================================
+  SD CARD RECOVERY OTG (ANDROID - KHONG CAN ROOT)
+  HUONG DAN CAI DAT & SU DUNG NHANH
+================================================================
+
+1. YEU CAU HE THONG
+- Dien thoai Android 8.0 (API 26) tro len, co ho tro USB OTG.
+- Dau doc the nho SD / microSD cam qua cong USB-C OTG.
+- Khong yeu cau Root may.
+
+2. CACH CAI DAT FILE APK
+Buoc 1: Tai file "SD-Card-Recovery-OTG-v0.1.0.apk" ve dien thoai.
+Buoc 2: Mo file APK vua tai (trong muc Tep da tai / Downloads).
+Buoc 3: Neu dien thoai hoi quyen "Cai dat ung dung tu nguon khong xac dinh",
+        chon "Cai dat" -> bat "Cho phep tu nguon nay" -> quay lai va bam "Cai dat".
+Buoc 4: Khi mo app lan dau, bam "Cho phep" quyen Thong bao (de nhan canh bao
+        kiem tra du lieu sau khi khoi phuc).
+
+* Luu y: Vi day la ban thu nghiem (Debug APK) tu dong goi noi bo,
+  Google Play Protect co the hien canh bao "Ung dung khong xac dinh".
+  Bam "Chi tiet khac" -> "Van cai dat" de su dung binh thuong.
+
+3. CACH SU DUNG CUU DU LIEU THE NHO
+--- BUOC 1: KET NOI OTG (Tab "1. OTG") ---
+- Cam dau doc the nho co san the SD vao cong USB-C cua dien thoai.
+- Bam "Lam moi USB" (neu app chua tu nhan).
+- Bam "Cap quyen USB OTG" -> chon "OK" tren hop thoai he thong.
+- App se tu dong chiem quyen USB o che do KHOA 100% READ-ONLY (khong ghi
+  bat ky file rac nao cua Android len the nho).
+- (Tuy chon) Bam "Test 1000 Sector" de kiem tra toc do doc (MB/s),
+  he thong tep (exFAT / FAT32) va kiem tra xem the co bi xoa trang (SD ERASE)
+  hay khong.
+
+--- BUOC 2: QUET TIM ANH & VIDEO (Tab "2. Quet") ---
+- Bam nut mau xanh "BAT DAU QUET THE NHO OTG".
+- Tien trinh se hien % da quet, dung luong MB va toc do doc (MB/s).
+- Anh xem truoc (thumbnail) se hien ra theo thoi gian thuc tren luoi ben duoi.
+- Bam truc tiep vao hinh anh de phong to xem chi tiet (thong so may anh,
+  dinh dang, LBA, dung luong).
+- Bam nut "+ CHON" o goc tren phai cua anh (hoac "Chon tat ca") de danh dau
+  cac file can cuu.
+
+* Dinh dang da ho tro:
+  - Anh: JPG/JPEG, HIF/HEIC, ARW (Sony), RAF (Fujifilm), CR3/CR2 (Canon),
+         NEF/NRW (Nikon), DNG/RWL (Leica/Universal), RW2 (Panasonic Lumix),
+         ORF (Olympus / OM System).
+  - Video: MOV (gom ca Canon qt/caqv), MP4/M4V/F4V/CRM, 3GP/3G2, AVI,
+           MKV/WEBM, MXF, MTS/M2TS/TS/MPG/MPEG.
+
+* Cong tac "Dung ngay khi gap file dinh dang la (Fail-Safe)":
+  - Dang BAT: Neu gap file la chua ho tro, app dung ngay de bao toan du lieu
+    va hien the do cho phep bam "TAO BAO CAO DE SUA (.ZIP + HEADER 64KB)"
+    de gui cho nguoi phat trien bo sung ho tro.
+  - Dang TAT: App van luu mau Header 64KB cua file la nhung bo qua de quet
+    tiep toan bo anh/video khac tren cung the.
+
+--- BUOC 3: CHON NOI KHOI PHUC ---
+Sau khi chon anh/video, o thanh duoi cung se co 2 nut:
+
+A. "Luu ve May" (Khuyen dung, an toan tuyet doi 100% Read-Only):
+   - Anh JPG/HIF/HEIC/DNG -> Luu vao Bo suu tap (Pictures/Recovered_SD).
+   - Video MOV/MP4/AVI/... -> Luu vao Bo suu tap (Movies/Recovered_SD).
+   - File RAW (.ARW, .RAF, .CR3, .NEF, .RW2, .ORF) -> Luu vao Quan ly Tep
+     (Download/Recovered_SD).
+   - Xem lai nhanh va bam "Mo xem" tai Tab "3. Da Cuu".
+
+B. "Khoi phuc len The Nho" (Ghi truc tiep len the SD OTG):
+   Co 2 che do de lua chon:
+   - Che do 1: "Ghi truc tiep len the ngay"
+     Tai tao thu muc RECOVERED (exFAT) hoac REC_SD (FAT32) ngay tren the.
+     Nhanh nhung khong co ban sao luu neu rut cap giua chung.
+   - Che do 2: "Sao luu hoan hao truoc -> Ghi len the" (Khuyen dung khi muon ghi the)
+     + App kiem tra dung luong trong cua dien thoai truoc (can du + 100MB dem).
+     + Tao ban sao luu kiem chung SHA-256 tren dien thoai.
+     + Cho chon 2A (Ghi lai len the) hoac 2B (Xoa sach bang thu muc the &
+       chep moi toan bo du lieu da sao luu len the).
+     + Neu ghi LOI: Ban sao luu tren dien thoai duoc KHOA GIU NGUYEN (khong xoa),
+       co the vao Tab "3. Da Cuu" de xuat sang Bo suu tap hoac chep lai len the.
+     + Neu ghi THANH CONG: App hien thong bao nhac kiem tra lai du lieu trong
+       vong 30 phut (ban sao luu du phong van duoc giu an toan them truoc khi
+       tu dong don dep).
+
+4. LUU Y AN TOAN QUAN TRONG
+- Khong chup them anh/video moi len the nho bi format truoc khi cuu du lieu.
+- Khong rut cap OTG dot ngot khi thanh tien trinh dang ghi du lieu len the.
+- Mot so may anh doi moi (dac biet dong Sony) khi bam Format trong menu may
+  se xoa trang chip nho (SD ERASE) — neu pre-check bao toan 0x00/0xFF thi
+  du lieu vat ly da bi controller the xoa.
+- Khi gui phan hoi loi, hay bam "TAO BAO CAO DE SUA (.ZIP)" roi chia se file
+  .zip cho nguoi phat trien.
+
+Chuc ban test hieu qua!

@@ -1,0 +1,20 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# Android
+android-app/.gradle/
+android-app/build/
+android-app/app/build/
+android-app/local.properties
+android-app/.idea/
+android-app/.kotlin/
+**/.kotlin/
+*.apk
+*.aab
+
+# Generated native binaries & test disk images
+android-app/app/src/main/jniLibs/
+testdata/*.img
+testdata/out/
+*.DS_Store
